@@ -110,10 +110,12 @@ jobs:
           $ErrorActionPreference = 'Stop'
           $tag = "${{ inputs.tag }}"
           $notes = "Self-contained Windows x64 demo samples for RemoteBlazorWebView $tag (includes RemoteWebViewService.exe, RemoteBlazorWebViewTutorial.WpfApp.exe, RemoteBlazorWebViewTutorial.WinFormsApp.exe, and WpfBlazorRemote)."
-          $exists = gh release view $tag 2>$null
+          $repo = "${{ github.repository }}"
+          gh release view $tag -R $repo 2>$null | Out-Null
           if ($LASTEXITCODE -eq 0) {
-            gh release upload $tag Release.zip --clobber
+            gh release upload $tag Release.zip -R $repo --clobber
           } else {
-            $pre = if ("${{ inputs.prerelease }}" -eq "true") { "--prerelease" } else { "" }
-            gh release create $tag Release.zip --title $tag --notes $notes --target "${{ github.ref_name }}" $pre
+            $ghArgs = @('release', 'create', $tag, 'Release.zip', '-R', $repo, '--title', $tag, '--notes', $notes, '--target', '${{ github.ref_name }}')
+            if ("${{ inputs.prerelease }}" -eq "true") { $ghArgs += '--prerelease' }
+            & gh @ghArgs
           }
