@@ -44,7 +44,7 @@ See [Converting a WPF Blazor Application to a Remote WPF Blazor Application](Wpf
 # Demo Video
 ![RemoteBlazorWebView](https://raw.githubusercontent.com/budcribar/RemoteBlazorWebView/net10/doc/RemoteBlazorWebView.gif)
 
-[Watch the narrated .NET 10 / .NET 11 overview video (MP4)](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/latest/download/RemoteBlazorWebView_Demo.mp4)
+[Watch the narrated .NET 10 / .NET 11 overview video (MP4)](https://raw.githubusercontent.com/budcribar/RemoteBlazorWebView/net10/doc/RemoteBlazorWebView_Demo.mp4)
 
 # Download and run the demo (Windows x64)
 
