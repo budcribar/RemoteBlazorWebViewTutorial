@@ -42,124 +42,83 @@ See [Converting a WPF Blazor Application to a Remote WPF Blazor Application](Wpf
 
 
 # Demo Video
-![RemoteBlazorWebView](https://raw.githubusercontent.com/budcribar/RemoteBlazorWebView/net10/RemoteBlazorWebView.gif)
+![RemoteBlazorWebView](https://raw.githubusercontent.com/budcribar/RemoteBlazorWebView/net10/doc/RemoteBlazorWebView.gif)
 
-# Download and Run Demo
-- Download the latest Release.zip under the Assets folder from https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases
-- Extract the files
-- Run either the WinForms (RemoteBlazorWebViewTutorial.WinFormsApp.exe) or the Wpf Sample Program (RemoteBlazorWebViewTutorial.WpfApp.exe) which shows the Blazor UI running normally
-- Next start the server and run the sample application through the browser
-    - Open a powershell window and execute RemoteWebViewService in the background
-    ```console
-    .\RemoteWebViewService &
-    ```
-    - Run the sample program with the local server option
-    ```console
-    .\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://localhost:5001
-    ```
-    - Click the link in the sample program
+# Build and run the demo
 
-- Finally, Run the sample program and use the secured cloud server 
-    ```console
-    .\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://server.remoteblazorwebview.com:34544
-    ```
-    - Click the link in the sample program
+On Windows, install the [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0) and the
+[WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/). Build from the repository root in PowerShell.
 
-
-# Build and Run Demo
-
-- Build from the command line (no Visual Studio required)
-```console
-dotnet build -p:EnvBuildMode=Package
-```
-`EnvBuildMode=Package` uses the published PeakSWC NuGet packages. Without it the build looks for a sibling RemoteBlazorWebView source checkout.
-
-- Run an app with a server URL and, optionally, a fixed Guid
-```console
-dotnet run --project RemoteBlazorWebViewTutorial.WinFormsApp -- -u=https://localhost:5001 -i=<guid>
-```
-Browse to `<server url>/app/<guid>`. Each Guid can only be opened by one browser: a second visit returns 409 "Locked" by design.
-
-- Try a shared session with the converted sample
-```console
-dotnet run --project WpfBlazorRemote
-```
-The app opens in its own window with you in control. Press Copy link, open the link in a browser, then press Give control. Add `-- --unattended` or `-- --voice` to try those.
-
-- Install the RemoteWebViewService
-```console
-dotnet tool update -g PeakSWC.RemoteWebViewService --version 10.*-* 
+```powershell
+dotnet build
 ```
 
-- Start the server
-```console
+The solution uses NuGet packages by default. To build against source, clone the matching
+net10 branch of RemoteBlazorWebView in a sibling directory named `RemoteBlazorWebView`,
+build its browser bundle as described in that repository, and build with `-p:EnvBuildMode=Developer`.
+
+Run the WPF sample locally.
+
+```powershell
+dotnet run --project RemoteBlazorWebViewTutorial.WpfApp --launch-profile Local
+```
+
+For remote use on your own machine, trust the HTTPS developer certificate, install the
+matching relay tool, and start the relay. Run the installation command once. If you already
+have the tool installed, use `dotnet tool update --global` with the same package and version.
+
+```powershell
+dotnet dev-certs https --trust
+dotnet tool install --global PeakSWC.RemoteWebViewService --version 10.0.15.3
 RemoteWebViewService
 ```
 
-- Open the RemoteBlazorWebViewTutorial.sln with Visual Studio
+Leave the relay running and use a second PowerShell window for the samples.
 
-- Select the Local Profile from the dropdown next to the Run button and click on run
+```powershell
+dotnet run --project RemoteBlazorWebViewTutorial.WinFormsApp --launch-profile Remote
+dotnet run --project WpfBlazorRemote --launch-profile "Shared (localhost:5001)"
+```
 
-- Make sure the RemoteBlazorWebViewTutorial.WpfApp is set as Startup Project
-  
-- Next we will run the application remotely
+The WinForms sample displays a link to open in a browser. In the shared WPF sample, use **Copy link**
+to open a remote view, then **Give control** from the app window. The shared sample also has
+**Shared, unattended** and **Shared + voice** launch profiles.
 
-- Select the Remote Profile from the dropdown next to the Run button and click on run
+For a custom relay address or a fixed session ID, pass the arguments explicitly.
 
-- A main window will come up with a URL. Click on it
+```powershell
+$sessionId = [guid]::NewGuid()
+dotnet run --project RemoteBlazorWebViewTutorial.WinFormsApp --no-launch-profile -- -u=https://localhost:5001 "-i=$sessionId"
+```
 
-- At this point the sample blazor app will be running in a web browser served from RemoteWebViewService!
+The same launch profiles are available in Visual Studio. The WPF and WinForms samples have a
+**Cloud** profile for the public demo relay at `https://server.remoteblazorwebview.com:34544`.
+Use sample data on the public relay and follow any sign-in prompt it shows.
 
-- Finally, we will run the application from a cloud server (https://server.remoteblazorwebview.com:34544)
-
-- Select the Cloud Profile from the dropdown next to the Run button and click on run
-
-- A main window will come up with a URL. Click on it
-
-- At this point the sample blazor app will be running in a web browser served from https://server.remoteblazorwebview.com:34544. 
-The server is setup for demo purposes only and has no login. Contact me at budcribar@msn.com if you would like
-help setting up a production server.
+The [8.0.1 release ZIP](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/tag/8.0.1)
+is a legacy .NET 8 demo with its own matching relay. Build from source for the version on this branch.
 
 # Using your own server
 
-The cloud server uses a Let's Encrypt certificate. If you host your own server with a self-signed certificate, the client machine must trust that certificate (for example by importing it into the Windows Trusted Root store).
+The local relay uses HTTPS on loopback port 5001. To add a second listener, set
+`REMOTEWEBVIEW_DEV_LISTEN_ADDRESS` and `REMOTEWEBVIEW_DEV_CERT_PATH`. You can also set
+`REMOTEWEBVIEW_DEV_LISTEN_PORT` and `REMOTEWEBVIEW_DEV_CERT_PASSWORD`. The extra listener defaults
+to port 5002. Kestrel endpoints configured in JSON are also additive. For a container deployment,
+`REMOTEWEBVIEW_TLS_PORT` sets the port when a container TLS certificate is configured. The client
+machine must trust the certificate for the relay address it uses.
 
-# Security
+# Session access
 
-Each time a client application starts it attaches to the server with a unique Guid. This Guid is part of every link to the application and provides the first layer of security: treat a link as a secret.
+Treat a session link as private. In a shared session, remote viewers normally join at
+`/mirror/<id>` and start without control. Use the session bar to see who has control and hand it
+over. The host can reclaim control. In browser-only mode, the relay admits one controlling browser
+for the application.
 
-- The application's own page (`/app/<guid>`) is locked once a browser attaches to it, and no other browser can open it.
-- In a shared session, the link the remote user joins at (`/mirror/<guid>`) is read-only. Anyone who has it can watch. Only the first person to join can be handed control, and only the person at the PC, or whoever currently has control, can hand it over.
-- The person at the PC can always take control back.
+The relay selects its sign-in provider at runtime. Configure authentication for public or
+production deployment. The relay documentation covers the available providers, including
+RemoteTicket and Azure AD B2C for existing tenants.
 
-The demo version of the RemoteWebViewService does not include authentication but it can be built and configured with Azure AD B2C. 
-When built with Azure AD B2C authentication, the server requires that users are authenticated in order to access the endpoints which serve up the demo application user interface. 
-The server code is hosted in the RemoteBlazorWebView github repository and includes a Visual Studio project to build the server. This added layer of security should be sufficient for most use cases but the server can be further locked down with firewall rules if needed.
-
-# Changing the default server port
-
-
-Create an appsettings.json file with the contents: (Replace 5002 with the desired port)
-
-```
-{
-  "Kestrel": {
-    "Endpoints": {
-      "Https": {
-        "Url": "https://localhost:5002"
-      }
-    }
-  }
-}
-
-```
-
-- Copy the appsettings.json into the directory
-
-```
-cd %USERPROFILE%\.dotnet\tools
-```
-
+[Relay sign-in configuration](https://github.com/budcribar/RemoteBlazorWebView/blob/net10/README.md#sign-in-on-the-relay)
 
 # Convert To Remote
 [Converting a WPF Blazor Application to a Remote WPF Blazor Application](WpfBlazor/ConvertToRemoteBlazor.md): the conversion itself, then sharing control, the session bar, unattended sessions, voice and restarting.

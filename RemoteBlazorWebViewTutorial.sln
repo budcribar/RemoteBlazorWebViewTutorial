@@ -9,30 +9,19 @@ Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebViewTutorial
 EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{80F4D2D5-6824-4142-8D48-36A1A9FF53BA}"
 	ProjectSection(SolutionItems) = preProject
-		..\RemoteBlazorWebView\Directory.Build.props = ..\RemoteBlazorWebView\Directory.Build.props
+		Directory.Build.props = Directory.Build.props
+		global.json = global.json
 		NuGet.config = NuGet.config
 		README.md = README.md
 	EndProjectSection
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebViewTutorial.WinFormsApp", "RemoteBlazorWebViewTutorial.WinFormsApp\RemoteBlazorWebViewTutorial.WinFormsApp.csproj", "{078430DA-FE42-4A12-BF4A-CE1B771F7271}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebView.WindowsForms", "..\RemoteBlazorWebView\src\RemoteBlazorWebView.WinForms\RemoteBlazorWebView.WindowsForms.csproj", "{610C8B3F-D85A-472F-ACF5-C867A67BA619}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteWebView", "..\RemoteBlazorWebView\src\RemoteWebView\RemoteWebView.csproj", "{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebView.Wpf", "..\RemoteBlazorWebView\src\RemoteBlazorWebView.Wpf\RemoteBlazorWebView.Wpf.csproj", "{46CFE937-E02A-45F0-92ED-10B6B73791CA}"
-EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteWebViewService", "..\RemoteBlazorWebView\src\RemoteWebViewService\RemoteWebViewService.csproj", "{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}"
-EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "WpfBlazor", "WpfBlazor\WpfBlazor.csproj", "{F077A819-06F3-4042-94A9-8FD6F1F37E7A}"
 EndProject
 Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebViewTutorial", "RemoteBlazorWebViewTutorial\RemoteBlazorWebViewTutorial.csproj", "{D425168D-A349-4FB9-A1AB-BAF7FF52AC53}"
 EndProject
-Project("{9A19103F-16F7-4668-BE54-9A1E7A4F7556}") = "RemoteBlazorWebView", "..\RemoteBlazorWebView\src\RemoteBlazorWebView\RemoteBlazorWebView.csproj", "{ABA12E19-28B0-487B-96D2-262B30E2F303}"
-EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "WpfBlazorRemote", "WpfBlazorRemote\WpfBlazorRemote.csproj", "{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}"
-EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "RemoteBlazorWebView.SourceGenerators", "..\RemoteBlazorWebView\src\RemoteBlazorWebView.SourceGenerators\RemoteBlazorWebView.SourceGenerators.csproj", "{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -73,46 +62,6 @@ Global
 		{078430DA-FE42-4A12-BF4A-CE1B771F7271}.NoAuthorization|x64.Build.0 = Developer|x64
 		{078430DA-FE42-4A12-BF4A-CE1B771F7271}.Release|x64.ActiveCfg = Release|x64
 		{078430DA-FE42-4A12-BF4A-CE1B771F7271}.Release|x64.Build.0 = Release|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Debug|x64.ActiveCfg = Debug|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Debug|x64.Build.0 = Debug|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Developer|x64.ActiveCfg = Debug|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Developer|x64.Build.0 = Debug|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Embedded|x64.ActiveCfg = Embedded|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Embedded|x64.Build.0 = Embedded|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.NoAuthorization|x64.ActiveCfg = NoAuthorization|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.NoAuthorization|x64.Build.0 = NoAuthorization|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Release|x64.ActiveCfg = Release|x64
-		{610C8B3F-D85A-472F-ACF5-C867A67BA619}.Release|x64.Build.0 = Release|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Debug|x64.ActiveCfg = Debug|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Debug|x64.Build.0 = Debug|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Developer|x64.ActiveCfg = Developer|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Developer|x64.Build.0 = Developer|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Embedded|x64.ActiveCfg = Embedded|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Embedded|x64.Build.0 = Embedded|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.NoAuthorization|x64.ActiveCfg = NoAuthorization|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.NoAuthorization|x64.Build.0 = NoAuthorization|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Release|x64.ActiveCfg = Release|x64
-		{4DEE00C8-3804-41F4-A5C9-AB380B0DCD92}.Release|x64.Build.0 = Release|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Debug|x64.ActiveCfg = Debug|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Debug|x64.Build.0 = Debug|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Developer|x64.ActiveCfg = Developer|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Developer|x64.Build.0 = Developer|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Embedded|x64.ActiveCfg = Embedded|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Embedded|x64.Build.0 = Embedded|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.NoAuthorization|x64.ActiveCfg = NoAuthorization|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.NoAuthorization|x64.Build.0 = NoAuthorization|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Release|x64.ActiveCfg = Release|x64
-		{46CFE937-E02A-45F0-92ED-10B6B73791CA}.Release|x64.Build.0 = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Debug|x64.ActiveCfg = Debug|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Debug|x64.Build.0 = Debug|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Developer|x64.ActiveCfg = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Developer|x64.Build.0 = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Embedded|x64.ActiveCfg = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Embedded|x64.Build.0 = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.NoAuthorization|x64.ActiveCfg = NoAuthorization|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.NoAuthorization|x64.Build.0 = NoAuthorization|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Release|x64.ActiveCfg = Release|x64
-		{BBB31728-3C2A-4351-AC7E-FFD3A7B72869}.Release|x64.Build.0 = Release|x64
 		{F077A819-06F3-4042-94A9-8FD6F1F37E7A}.Debug|x64.ActiveCfg = Debug|x64
 		{F077A819-06F3-4042-94A9-8FD6F1F37E7A}.Debug|x64.Build.0 = Debug|x64
 		{F077A819-06F3-4042-94A9-8FD6F1F37E7A}.Developer|x64.ActiveCfg = Release|x64
@@ -133,16 +82,6 @@ Global
 		{D425168D-A349-4FB9-A1AB-BAF7FF52AC53}.NoAuthorization|x64.Build.0 = Debug|x64
 		{D425168D-A349-4FB9-A1AB-BAF7FF52AC53}.Release|x64.ActiveCfg = Release|x64
 		{D425168D-A349-4FB9-A1AB-BAF7FF52AC53}.Release|x64.Build.0 = Release|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Debug|x64.ActiveCfg = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Debug|x64.Build.0 = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Developer|x64.ActiveCfg = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Developer|x64.Build.0 = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Embedded|x64.ActiveCfg = Embedded|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Embedded|x64.Build.0 = Embedded|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.NoAuthorization|x64.ActiveCfg = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.NoAuthorization|x64.Build.0 = Debug|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Release|x64.ActiveCfg = Release|x64
-		{ABA12E19-28B0-487B-96D2-262B30E2F303}.Release|x64.Build.0 = Release|x64
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.Debug|x64.ActiveCfg = Debug|x64
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.Debug|x64.Build.0 = Debug|x64
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.Developer|x64.ActiveCfg = Debug|x64
@@ -153,16 +92,6 @@ Global
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.NoAuthorization|x64.Build.0 = Debug|x64
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.Release|x64.ActiveCfg = Release|x64
 		{440AA1DC-B61E-434F-ABBE-6DF5E9F84A4B}.Release|x64.Build.0 = Release|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Debug|x64.ActiveCfg = Debug|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Debug|x64.Build.0 = Debug|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Developer|x64.ActiveCfg = Developer|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Developer|x64.Build.0 = Developer|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Embedded|x64.ActiveCfg = Embedded|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Embedded|x64.Build.0 = Embedded|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.NoAuthorization|x64.ActiveCfg = Debug|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.NoAuthorization|x64.Build.0 = Debug|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Release|x64.ActiveCfg = Release|x64
-		{8BBE9E2F-1F23-4EA4-AB10-720A85C2BAFD}.Release|x64.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

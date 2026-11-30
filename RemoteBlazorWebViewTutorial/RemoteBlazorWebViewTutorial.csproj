@@ -1,5 +1,5 @@
 <Project Sdk="Microsoft.NET.Sdk.Razor">
-	<Import Condition="Exists('$(MSBuildThisFileDirectory)/../../RemoteBlazorWebView/')" Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)/../../RemoteBlazorWebView/'))" />
+	<Import Condition="'$(BuildMode)' == 'Developer' and Exists('$(MSBuildThisFileDirectory)/../../RemoteBlazorWebView/Directory.Build.props')" Project="$([MSBuild]::GetPathOfFileAbove('Directory.Build.props', '$(MSBuildThisFileDirectory)/../../RemoteBlazorWebView/'))" />
 	<PropertyGroup>
 		<GenerateEmbeddedFilesManifest Condition="'$(Configuration)' == 'Embedded'">true</GenerateEmbeddedFilesManifest>
 		<IncludeNativeLibrariesForSelfExtract>true</IncludeNativeLibrariesForSelfExtract>
@@ -14,8 +14,6 @@
 		<Nullable>enable</Nullable>
 		<PublishSingleFile>true</PublishSingleFile>
 		<Configurations>Debug;Release;Embedded;Developer</Configurations>
-		<BuildMode Condition=" '$(EnvBuildMode)' == '' ">Developer</BuildMode>
-		<BuildMode Condition=" '$(EnvBuildMode)' != '' ">$(EnvBuildMode)</BuildMode>
 		<Platforms>x64</Platforms>
 		<EnableDefaultContentItems>false</EnableDefaultContentItems>
 	</PropertyGroup>
@@ -30,7 +28,7 @@
 		<PackageReference Include="Microsoft.Extensions.Logging.Debug" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Extensions.Configuration.CommandLine" Version="10.0.15" />
 		<PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="10.0.15" />
-		<PackageReference Condition="'$(BuildMode)' != 'Developer'" Include="PeakSWC.RemoteBlazorWebView" Version="10.0.15.2" />
+		<PackageReference Condition="'$(BuildMode)' != 'Developer'" Include="PeakSWC.RemoteBlazorWebView" Version="10.0.15.3" />
 		<ProjectReference Condition="'$(BuildMode)' == 'Developer'" Include="..\..\RemoteBlazorWebView\src\RemoteBlazorWebView\RemoteBlazorWebView.csproj" />
 		<ProjectReference Include="..\RemoteBlazorWebViewTutorial.Shared\RemoteBlazorWebViewTutorial.Shared.csproj" />
 

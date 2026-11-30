@@ -8,7 +8,7 @@
    ```
    To PeakSWC
    ```
-   <PackageReference Include="PeakSWC.RemoteBlazorWebView.Wpf" Version="10.0.15" />
+   <PackageReference Include="PeakSWC.RemoteBlazorWebView.Wpf" Version="10.0.15.3" />
    ```
 - Modify the `MainWindow.xaml` file
 
@@ -115,15 +115,16 @@
    </details>
 
 
-- Install the RemoteWebViewService
-```console
-dotnet tool update -g PeakSWC.RemoteWebViewService --version 10.*-* 
+Trust the local development certificate and install the matching relay tool on Windows.
+Use `dotnet tool update --global` with the same package and version if it is already installed.
+
+```powershell
+dotnet dev-certs https --trust
+dotnet tool install --global PeakSWC.RemoteWebViewService --version 10.0.15.3
+RemoteWebViewService
 ```
 
-- Start the server in the background
-```console
-RemoteWebViewService &
-```
+Leave the relay running while you start the WPF application.
 
 - Run the WPF Application. A hyperlink will be displayed, and when clicked, it will reveal the user interface.
 
