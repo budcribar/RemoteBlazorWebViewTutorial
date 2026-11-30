@@ -1,0 +1,119 @@
+name: Release Demo Samples
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (e.g. 10.0.15.3)'
+        required: true
+        default: '10.0.15.3'
+      relay_branch:
+        description: 'RemoteBlazorWebView branch for RemoteWebViewService'
+        required: true
+        default: 'net10'
+      prerelease:
+        description: 'Mark GitHub Release as prerelease'
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish-demo:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout Tutorial
+        uses: actions/checkout@v4
+        with:
+          path: tutorial
+
+      - name: Checkout RemoteBlazorWebView (for RemoteWebViewService)
+        uses: actions/checkout@v4
+        with:
+          repository: budcribar/RemoteBlazorWebView
+          ref: ${{ inputs.relay_branch }}
+          path: relay
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: tutorial/global.json
+
+      - name: Publish RemoteWebViewService.exe
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          New-Item -ItemType Directory -Force -Path release-out | Out-Null
+          dotnet publish relay/src/RemoteWebViewService/RemoteWebViewService.csproj `
+            -c AzureNoAuth -r win-x64 --self-contained true `
+            -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true `
+            -p:PackAsTool=false -p:GeneratePackageOnBuild=false `
+            -o stage/relay
+          Copy-Item stage/relay/RemoteWebViewService.exe release-out/RemoteWebViewService.exe
+
+      - name: Publish WPF and WinForms single-file demos
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          foreach ($app in @('RemoteBlazorWebViewTutorial.WpfApp', 'RemoteBlazorWebViewTutorial.WinFormsApp')) {
+            $proj = "tutorial/$app/$app.csproj"
+            $relOut = "stage/$app-release"
+            $embOut = "stage/$app-embedded"
+            dotnet publish $proj -c Release -r win-x64 --self-contained true -p:EnvBuildMode=Package -o $relOut
+            $embRoot = "tutorial/$app/embedded/wwwroot"
+            if (Test-Path $embRoot) { Remove-Item -Recurse -Force $embRoot }
+            New-Item -ItemType Directory -Force -Path $embRoot | Out-Null
+            Copy-Item -Recurse -Force "$relOut/wwwroot/*" $embRoot
+            dotnet publish $proj -c Embedded -r win-x64 --self-contained true -p:EnvBuildMode=Package -p:PublishSingleFile=true -o $embOut
+            Copy-Item "$embOut/$app.exe" "release-out/$app.exe"
+          }
+
+      - name: Publish WpfBlazorRemote shared-control sample
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          dotnet publish tutorial/WpfBlazorRemote/WpfBlazorRemote.csproj `
+            -c Release -r win-x64 --self-contained true -p:EnvBuildMode=Package `
+            -o release-out/WpfBlazorRemote
+
+      - name: Write README.txt and zip Release.zip
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          @"
+          RemoteBlazorWebView Demo Samples (${{ inputs.tag }})
+
+          1. Trust the local HTTPS dev certificate (once):
+             dotnet dev-certs https --trust
+
+          2. Start the local relay server in a PowerShell window:
+             .\RemoteWebViewService.exe
+
+          3. In a second PowerShell window, run any sample:
+             .\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://localhost:5001
+             .\RemoteBlazorWebViewTutorial.WinFormsApp.exe -u=https://localhost:5001
+             .\WpfBlazorRemote\WpfBlazorRemote.exe -u=https://localhost:5001
+
+          4. Or run locally with no relay:
+             .\RemoteBlazorWebViewTutorial.WpfApp.exe
+          "@ | Set-Content -Path release-out/README.txt -Encoding UTF8
+
+          Compress-Archive -Path release-out/* -DestinationPath Release.zip -Force
+          Get-Item Release.zip | Select-Object Name, Length
+
+      - name: Upload GitHub Release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $tag = "${{ inputs.tag }}"
+          $notes = "Self-contained Windows x64 demo samples for RemoteBlazorWebView $tag (includes RemoteWebViewService.exe, RemoteBlazorWebViewTutorial.WpfApp.exe, RemoteBlazorWebViewTutorial.WinFormsApp.exe, and WpfBlazorRemote)."
+          $exists = gh release view $tag 2>$null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $tag Release.zip --clobber
+          } else {
+            $pre = if ("${{ inputs.prerelease }}" -eq "true") { "--prerelease" } else { "" }
+            gh release create $tag Release.zip --title $tag --notes $notes --target "${{ github.ref_name }}" $pre
+          }
