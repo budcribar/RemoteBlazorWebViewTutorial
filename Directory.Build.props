@@ -1,0 +1,6 @@
+<Project>
+  <PropertyGroup>
+    <BuildMode Condition="'$(EnvBuildMode)' == ''">Package</BuildMode>
+    <BuildMode Condition="'$(EnvBuildMode)' != ''">$(EnvBuildMode)</BuildMode>
+  </PropertyGroup>
+</Project>
