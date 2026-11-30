@@ -44,6 +44,12 @@ See [Converting a WPF Blazor Application to a Remote WPF Blazor Application](Wpf
 # Demo Video
 ![RemoteBlazorWebView](https://raw.githubusercontent.com/budcribar/RemoteBlazorWebView/net11/doc/RemoteBlazorWebView.gif)
 
+[Watch the narrated .NET 10 / .NET 11 overview video (MP4)](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/latest/download/RemoteBlazorWebView_Demo.mp4)
+
+# Download and run the demo (Windows x64)
+
+Download `Release.zip` from the [11.0.0.1 release](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/tag/11.0.0.1), extract it, start `.\RemoteWebViewService.exe` in PowerShell, and run `.\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://localhost:5001`, `.\RemoteBlazorWebViewTutorial.WinFormsApp.exe -u=https://localhost:5001`, or `.\WpfBlazorRemote\WpfBlazorRemote.exe -u=https://localhost:5001`.
+
 # Build and run the demo
 
 On Windows, install the [.NET 11 SDK](https://dotnet.microsoft.com/download/dotnet/11.0) and the
@@ -95,8 +101,6 @@ The same launch profiles are available in Visual Studio. The WPF and WinForms sa
 **Cloud** profile for the public demo relay at `https://server.remoteblazorwebview.com:34544`.
 Use sample data on the public relay and follow any sign-in prompt it shows.
 
-The [8.0.1 release ZIP](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/tag/8.0.1)
-is a legacy .NET 8 demo with its own matching relay. Build from source for the version on this branch.
 
 # Using your own server
 
