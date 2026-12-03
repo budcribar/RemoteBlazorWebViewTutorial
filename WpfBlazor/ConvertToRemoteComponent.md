@@ -84,9 +84,8 @@ public static class Program
     public static int Main(string[] args) => RemoteComponentHost.Run(new RemoteComponentHostOptions
     {
         ServerUri = new Uri(args[0]),
-        GrpcBaseUri = new Uri(args[1]),
-        Id = Guid.Parse(args[2]),
-        ParentProcessId = int.Parse(args[3]),   // exit when the app does
+        Id = Guid.Parse(args[1]),
+        ParentProcessId = int.Parse(args[2]),   // exit when the app does
         RootComponent = typeof(ClockRoot),
         ConfigureServices = (services, connection) => services.AddRemoteComponentReceiver<ClockReceiver>(connection),
     });

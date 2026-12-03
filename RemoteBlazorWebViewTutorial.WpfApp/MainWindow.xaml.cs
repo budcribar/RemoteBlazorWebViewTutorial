@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection;
 using PeakSWC.RemoteBlazorWebView;
 using PeakSWC.RemoteBlazorWebView.Wpf;
 using System;
@@ -28,13 +28,10 @@ namespace RemoteBlazorWebViewTutorial.WpfApp
             InitializeComponent();
         }
 
-        private async void Window_Initialized(object sender, EventArgs e)
+        private void Window_Initialized(object sender, EventArgs e)
         {
             if (InitializeRemoteBlazor())
             {
-                // Optional: a server whose gRPC endpoint is on another address says so here. Without this the server's own address is used.
-                RemoteBlazorWebView.GrpcBaseUri = await RemoteBlazorWebView.GetGrpcBaseUriAsync(RemoteBlazorWebView.ServerUri);
-
                 // Something of the app's own on top of the generated setup: say in the title who is driving.
                 RemoteBlazorWebView.Connected += (_, connected) =>
                 {

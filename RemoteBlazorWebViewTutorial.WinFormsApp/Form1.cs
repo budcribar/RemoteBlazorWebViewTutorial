@@ -32,13 +32,10 @@ namespace BlazorWinFormsApp
             blazorWebView1.Services = serviceCollection.BuildServiceProvider();
         }
 
-        private async void Form1_Load(object sender, EventArgs e)
+        private void Form1_Load(object sender, EventArgs e)
         {
             if (InitializeRemoteBlazor())
             {
-                // Optional: a server whose gRPC endpoint is on another address says so here. Without this the server's own address is used.
-                blazorWebView1.GrpcBaseUri = await blazorWebView1.GetGrpcBaseUriAsync(blazorWebView1.ServerUri);
-
                 // Something of the app's own on top of the generated setup: say in the title who is driving.
                 blazorWebView1.Connected += (_, connected) =>
                 {
