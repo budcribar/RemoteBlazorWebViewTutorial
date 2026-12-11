@@ -55,7 +55,7 @@
     <ProjectReference Include="..\RemoteBlazorWebViewTutorial.Shared\RemoteBlazorWebViewTutorial.Shared.csproj" />
 
 	<!--<PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4314.35" />-->
-    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="11.0.0" />
+    <PackageReference Include="Microsoft.Extensions.FileProviders.Embedded" Version="11.0.1" />
    
     <PackageReference Condition="'$(BuildMode)' != 'Developer'" Include="PeakSWC.RemoteBlazorWebView.Wpf" Version="11.0.0.1" />
    
