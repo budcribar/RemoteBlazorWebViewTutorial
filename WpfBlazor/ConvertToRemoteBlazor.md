@@ -8,7 +8,7 @@
    ```
    To PeakSWC
    ```
-   <PackageReference Include="PeakSWC.RemoteBlazorWebView.Wpf" Version="11.0.0.1" />
+   <PackageReference Include="PeakSWC.RemoteBlazorWebView.Wpf" Version="11.0.1" />
    ```
 - Modify the `MainWindow.xaml` file
 
@@ -120,7 +120,7 @@ Use `dotnet tool update --global` with the same package and version if it is alr
 
 ```powershell
 dotnet dev-certs https --trust
-dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.0.1
+dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.1
 RemoteWebViewService
 ```
 
