@@ -48,7 +48,7 @@ See [Converting a WPF Blazor Application to a Remote WPF Blazor Application](Wpf
 
 # Download and run the demo (Windows x64)
 
-Download `Release.zip` from the [11.0.0.1 release](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/tag/11.0.0.1), extract it, start `.\RemoteWebViewService.exe` in PowerShell, and run `.\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://localhost:5001`, `.\RemoteBlazorWebViewTutorial.WinFormsApp.exe -u=https://localhost:5001`, or `.\WpfBlazorRemote\WpfBlazorRemote.exe -u=https://localhost:5001`.
+Download `Release.zip` from the [latest release](https://github.com/budcribar/RemoteBlazorWebViewTutorial/releases/latest), extract it, start `.\RemoteWebViewService.exe` in PowerShell, and run `.\RemoteBlazorWebViewTutorial.WpfApp.exe -u=https://localhost:5001`, `.\RemoteBlazorWebViewTutorial.WinFormsApp.exe -u=https://localhost:5001`, or `.\WpfBlazorRemote\WpfBlazorRemote.exe -u=https://localhost:5001`.
 
 # Build and run the demo
 
@@ -75,7 +75,7 @@ have the tool installed, use `dotnet tool update --global` with the same package
 
 ```powershell
 dotnet dev-certs https --trust
-dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.0.1
+dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.1
 RemoteWebViewService
 ```
 

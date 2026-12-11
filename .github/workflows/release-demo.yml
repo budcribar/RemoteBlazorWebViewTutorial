@@ -4,9 +4,9 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: 'Release tag (e.g. 11.0.0.1)'
+        description: 'Release tag (e.g. 11.0.1)'
         required: true
-        default: '11.0.0.1'
+        default: '11.0.1'
       relay_branch:
         description: 'RemoteBlazorWebView branch for RemoteWebViewService'
         required: true
