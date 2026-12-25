@@ -75,7 +75,7 @@ have the tool installed, use `dotnet tool update --global` with the same package
 
 ```powershell
 dotnet dev-certs https --trust
-dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.1
+dotnet tool install --global PeakSWC.RemoteWebViewService --version 11.0.1.1
 RemoteWebViewService
 ```
 
